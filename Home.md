@@ -564,6 +564,6 @@ See [Request Builder](#request-builder)
 returns PandawaResource<br>
 ### Example Usage
 ```javascript
-Requests['pandawa.yml'];
+Resources['pandawa.yml'];
 ```
 See [Pandawa Resource](#pandawa-resource)
