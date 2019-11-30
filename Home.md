@@ -1,5 +1,5 @@
 # Creating Pandawa Package
-Pandawa Package is a container for your script, its like plugin jar.<br>
+Pandawa Package is a container for your script, its similar like plugin jar.<br>
 Pandawa Package can contains pandawa.yml to specify more information about the package.<br>
 Pandawa Package contains all scripts and resource files.<br>
 To create a pandawa package, all you need is to zip the entire script, and also put pandawa.yml in it<br>
@@ -12,11 +12,11 @@ resource files.<br>
 - restart the server or do `/pdw reload`<br>
 # Pandawa Package Properties (pandawa.yml)
 ```yaml
-name: PandawaJS // the package name, avoid using name "default" as it will interrupt other packages
-author: Septogeddon // the author
-main: Main // the main script, in this example case "Main.js" (optional). If defined it will only run Main script, the other script can be called from Main Script
-version: // the version string
-dependencies: [] // list of dependencies (PandawaPackage dependencies, not Plugin dependencies)
+name: PandawaJS # the package name, avoid using name "default" as it will interrupt other packages
+author: Septogeddon # the author
+main: Main # the main script, in this example case "Main.js" (optional). If defined it will only run Main script, the other script can be called from Main Script
+version: # the version string
+dependencies: [] # list of dependencies (PandawaPackage dependencies, not Plugin dependencies)
 ```
 Put that file inside of your package zip or folder.<br>
 example file: https://pastebin.com/wM7QHMWR<br>
@@ -54,25 +54,25 @@ return true if object is player, false otherwise<br>
 deep to string object, could be an array<br>
 ### createConfig()
 similar to "new Yaml()"<br>
-See [Yaml](#yaml)
+See [Yaml](#yaml)<br>
 ### identify(Object)
 print Object class name to console, used for debugging purpose<br>
 ### player(String)
 get online player<br>
-See [Players](#players)
+See [Players](#players)<br>
 ### color(String)
 colorize the string using bukkit color<br>
 ### getServer()
 return server instance<br>
-See [org.bukkit.Server](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Server.html)
+See [org.bukkit.Server](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Server.html)<br>
 ### $()
-See [getServer()](#getserver)
+See [getServer()](#getserver)<br>
 ### server()
-See [getServer()](#getserver)
+See [getServer()](#getserver)<br>
 ### registerCommand(function(sender,arguments))
 Deprecated and should not be used.<br>
 Use `Commands['commandName']` instead<br>
-See [Command builder](#command-builder)
+See [Command builder](#command-builder)<br>
 ### async(function() return Object)
 Run a task asynchronously (outside of Bukkit thread)<br>
 return a Future object that could get the result object of a task if the task returns something<br>
@@ -116,7 +116,7 @@ This class allows you to create GUI<br>
 var gui = new GUI(title,size);
 var gui = new GUI(title,InventoryType);
 ```
-See [org.bukkit.inventory.InventoryType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/InventoryType.html)
+See [org.bukkit.inventory.InventoryType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/InventoryType.html)<br>
 ### Put Items to GUI
 #### Example Usage
 ```javascript
@@ -219,10 +219,10 @@ CraftBukkit['CraftServer']
 ```
 ## Craft
 Similar to CraftBukkit<br>
-See [CraftBukkit](#craftbukkit)
+See [CraftBukkit](#craftbukkit)<br>
 ## InventoryType
 An enum to inventory types<br>
-See [org.bukkit.inventory.InventoryType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/InventoryType.html)
+See [org.bukkit.inventory.InventoryType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/InventoryType.html)<br>
 ## Command Builder
 This allows you to register a command<br>
 ### Creating a Command Builder
@@ -254,9 +254,9 @@ cmd.executor(function(sender,args)) {
 	// args is String array (String[])
 );
 ```
-See [org.bukkit.command.CommandSender](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/command/CommandSender.html)
+See [org.bukkit.command.CommandSender](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/command/CommandSender.html)<br>
 ### Adding Tab Completer
-Example;<br>
+#### Example Usage
 ```javascript
 var cmd;
 cmd.tabcompleter(function(sender,args)) {
@@ -266,7 +266,7 @@ cmd.tabcompleter(function(sender,args)) {
 	return ['completer','here'];
 };
 ```
-See [org.bukkit.command.CommandSender](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/command/CommandSender.html)
+See [org.bukkit.command.CommandSender](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/command/CommandSender.html)<br>
 ### Registering the Command
 #### Example Usage
 ```javascript
@@ -324,8 +324,8 @@ entity.spawn(LOCATION);
 entity.spawn(new Location(Worlds['world_nether'],10,10,10));
 entity.spawn(playerExample.getLocation());
 ```
-See [org.bukkit.Location](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Location.html)
-See [org.bukkit.entity.Player](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Player.html)
+See [org.bukkit.Location](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Location.html)<br>
+See [org.bukkit.entity.Player](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Player.html)<br>
 ## Item Builder
 This allows you to create an Item<br>
 ### Creating an Item
@@ -344,9 +344,9 @@ var item;
 item.lore('this','is','multiple','line','lore');
 ```
 `ItemBuilder#meta(function(meta));` consume the ItemMeta<br>
-See [org.bukkit.inventory.meta.ItemMeta](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/meta/ItemMeta.html)
+See [org.bukkit.inventory.meta.ItemMeta](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/meta/ItemMeta.html)<br>
 `ItemBuilder#flag(String...)` set the flags<br>
-See [org.bukkit.inventory.ItemFlag](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html)
+See [org.bukkit.inventory.ItemFlag](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html)<br>
 ##### Example Usage
 ```javascript
 var item;
@@ -358,9 +358,9 @@ item.flag('HIDE_ENCHANTS', 'HIDE_UNBREAKABLE');
 `ItemBuilder#type(String)` set the type<br>
 `ItemBuilder#amount(number)` set the amount<br>
 `ItemBuilder#enchant(String,level)` add the enchantment<br>
-See [org.bukkit.enchantments.Enchantment](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html)
+See [org.bukkit.enchantments.Enchantment](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html)<br>
 `ItemBuilder#unenchant(String)` remove the enchantment<br>
-and more from [org.bukkit.inventory.ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html)
+and more from [org.bukkit.inventory.ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html)<br>
 ## File Streamer
 This allows you to control file from your script package configuration folder ("./plugins/PandawaJS/configurations/<packageName>/")<br>
 ### Creating the Streamer
@@ -377,7 +377,7 @@ Files['config.yml']
 `FileStreamer#readAll()` read file and return String<br>
 `FileStreamer#loadConfig()` read file as Yaml config<br>
 `FileStreamer#copy(InputStream)` write from inputstream<br>
-and more from [java.io.File](https://docs.oracle.com/javase/7/docs/api/java/io/File.html)
+and more from [java.io.File](https://docs.oracle.com/javase/7/docs/api/java/io/File.html)<br>
 ## Potion Builder
 This allows you to create PotionEffect object to apply on a LivingEntity (player, animals, monsters, creature)<br>
 ### Creating the Builder
@@ -386,10 +386,10 @@ This allows you to create PotionEffect object to apply on a LivingEntity (player
 Potions['SPEED'];
 Potions.JUMP;
 ```
-See [org.bukkit.potion.PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)
+See [org.bukkit.potion.PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)<br>
 ### Available Functions
 `PotionBuilder#apply(LivingEntity)` could be applied to Player, ArmorStand, Wolf, Zombies, etc<br>
-See [org.bukkit.entity.LivingEntity](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/LivingEntity.html)
+See [org.bukkit.entity.LivingEntity](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/LivingEntity.html)<br>
 `PotionBuilder#type(String)` set the Potion effect type<br>
 `PotionBuilder#ambient()` return boolean ambient state<br>
 `PotionBuilder#ambient(boolean)` set ambient state<br>
@@ -408,9 +408,9 @@ Default package name is 'default' can be get by Packages.default or Packages['de
 `Package#getDependencies()` return the dependencies list<br>
 `Package#getMainScript()` return main script name<br>
 `Package#getScript()` return a script<br>
-See [Pandawa Script](#pandawa-script)
+See [Pandawa Script](#pandawa-script)<br>
 `Package#getAPI()` return PandawaJS API<br>
-See [PandawaAPI](#pandawaapi)
+See [PandawaAPI](#pandawaapi)<br>
 `Package#getPandawa()` get the core, See Pandawa<br>
 ## Pandawa Script
 This class is basically class to hold your script.<br>
@@ -433,7 +433,7 @@ script1.doTheThing(); // this will call function 'doTheThing' from script1 (Scri
 `Pandawa#getPackage()` get the package<br>
 `Pandawa#queueLoad()` avoid using this<br>
 `Pandawa#getResource()` get the resource file inside pandawa (from .zip or directory) See PandawaResource<br>
-See [Pandawa Resource](#pandawa-resource)
+See [Pandawa Resource](#pandawa-resource)<br>
 ## Pandawa Resource
 `PandawaResource#getName()` get the resource/file name<br>
 `PandawaResource#openStream()` create new InputStream for this resource<br>
@@ -457,7 +457,7 @@ req.request(Players.Septogeddon, function(event) {
 	Players.Septogeddon.sendMessage('You just chat: '+event.getMessage());
 });
 ```
-See [org.bukkit.event.player.AsyncPlayerChatEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/player/AsyncPlayerChatEvent.html)
+See [org.bukkit.event.player.AsyncPlayerChatEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/player/AsyncPlayerChatEvent.html)<br>
 ### Requesting a Click
 #### Example Usage
 ```javascript
@@ -466,7 +466,7 @@ req.request(Players.Septogeddon, function(event) {
 	Players.Septogeddon.sendMessage('You just chat: '+event.getClickedBlock());
 });
 ```
-See [org.bukkit.event.player.PlayerInteractEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/player/PlayerInteractEvent.html)
+See [org.bukkit.event.player.PlayerInteractEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/player/PlayerInteractEvent.html)<br>
 ### Cancelling Request
 #### Example Usage
 ```javascript
@@ -482,7 +482,7 @@ returns a Command builder.<br>
 Commands['commandName']
 Commands.commandNameWithoutSpace
 ```
-See [Command Builder](#command-builder)
+See [Command Builder](#command-builder)<br>
 ## Players
 returns a Player (Online Player)<br>
 ### Example Usage
@@ -491,7 +491,7 @@ Players.Septogeddon
 Players['Septogeddon']
 for (var player in Players)
 ```
-See [org.bukkit.entity.Player](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Player.html)
+See [org.bukkit.entity.Player](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Player.html)<br>
 ## Worlds
 returns a World<br>
 ### Example Usage
@@ -500,7 +500,7 @@ Worlds.world_nether
 Worlds['world_the_end']
 for (var world in Worlds)
 ```
-See [org.bukkit.entity.Worlds](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Worlds.html)
+See [org.bukkit.entity.Worlds](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Worlds.html)<br>
 ## Events
 returns a Listener builder<br>
 ### Example Usage
@@ -509,7 +509,7 @@ Events[PlayerJoinEvent] // since 1.0.28
 Events['player.PlayerJoinEvent']
 Events['org.bukkit.event.player.PlayerJoinEvent']
 ```
-See [Listener builder](#listener-builder)
+See [Listener builder](#listener-builder)<br>
 ## Entities
 returns an Entity builder<br>
 ### Example Usage
@@ -517,7 +517,7 @@ returns an Entity builder<br>
 Entities.ARMOR_STAND
 Entities['ARMOR_STAND']
 ```
-See [Entity builder](#entity-builder)
+See [Entity builder](#entity-builder)<br>
 ## Items
 returns an Item builder<br>
 ### Example Usage
@@ -525,16 +525,16 @@ returns an Item builder<br>
 Items.GOLDEN_APPLE
 Items['APPLE']
 ```
-See [Item builder](#item-builder)
-See [org.bukkit.inventory.ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html)
+See [Item builder](#item-builder)<br>
+See [org.bukkit.inventory.ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html)<br>
 ## Files
 returns a File streamer<br>
 ### Example Usage
 ```javascript
 Files['config.yml']
 ```
-See [File Streamer](#file-streamer)
-See [java.io.File](https://docs.oracle.com/javase/7/docs/api/java/io/File.html)
+See [File Streamer](#file-streamer)<br>
+See [java.io.File](https://docs.oracle.com/javase/7/docs/api/java/io/File.html)<br>
 ## Potions
 returns a Potion builder<br>
 ### Example Usage
@@ -542,8 +542,8 @@ returns a Potion builder<br>
 Potions.CONFUSION
 Potions['SPEED']
 ```
-See [Potion Builder](#potion-builder)
-See [org.bukkit.potion.PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)
+See [Potion Builder](#potion-builder)<br>
+See [org.bukkit.potion.PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)<br>
 ## PandawaPackages
 returns a Pandawa Package<br>
 ### Example Usage
@@ -551,7 +551,7 @@ returns a Pandawa Package<br>
 Packages['default']
 Packages.SeptogeddonJSPacks
 ```
-See [Pandawa Package](#pandawa-package)
+See [Pandawa Package](#pandawa-package)<br>
 ## Scripts
 returns a Pandawa Script<br>
 ### Example Usage
@@ -559,7 +559,7 @@ returns a Pandawa Script<br>
 Scripts['SimpleSystemInformation']
 Scripts.SimpleGUI
 ```
-See [Pandawa Script](#pandawa-script)
+See [Pandawa Script](#pandawa-script)<br>
 ## Plugins
 returns a Main Plugin Instance<br>
 ### Example Usage
@@ -567,8 +567,8 @@ returns a Main Plugin Instance<br>
 Plugins['WorldEdit']
 Plugins.Essentials
 ```
-See [org.bukkit.plugin.Plugin](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/plugin/Plugin.html)
-See [org.bukkit.plugin.java.JavaPlugin](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/plugin/java/JavaPlugin.html)
+See [org.bukkit.plugin.Plugin](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/plugin/Plugin.html)<br>
+See [org.bukkit.plugin.java.JavaPlugin](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/plugin/java/JavaPlugin.html)<br>
 ## Test
 Used to debug the plugin, should not be used.<br>
 ## Requests
@@ -578,11 +578,11 @@ returns Request Builder<br>
 Requests.CHAT;
 Requests.CLICK;
 ```
-See [Request Builder](#request-builder)
+See [Request Builder](#request-builder)<br>
 ## Resources
 returns PandawaResource<br>
 ### Example Usage
 ```javascript
 Resources['pandawa.yml'];
 ```
-See [Pandawa Resource](#pandawa-resource)
+See [Pandawa Resource](#pandawa-resource)<br>
