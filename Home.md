@@ -1,5 +1,5 @@
 # Creating Pandawa Package
-Pandawa Package is a container for your script, its similar like plugin jar.<br>
+Pandawa Package is a container for your script, its like plugin jar.<br>
 Pandawa Package can contains pandawa.yml to specify more information about the package.<br>
 Pandawa Package contains all scripts and resource files.<br>
 To create a pandawa package, all you need is to zip the entire script, and also put pandawa.yml in it<br>
