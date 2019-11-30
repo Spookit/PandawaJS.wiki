@@ -11,7 +11,7 @@ resource files.<br>
 - put it in "./plugins/PandawaJS/scripts"<br>
 - restart the server or do "/pdw reload"<br>
 # Pandawa Package Properties (pandawa.yml)
-```javascript
+```yml
 name: PandawaJS // the package name, avoid using name "default" as it will interrupt other packages
 author: Septogeddon // the author
 main: Main // the main script, in this example case "Main.js" (optional). If defined it will only run Main script, the other script can be called from Main Script
