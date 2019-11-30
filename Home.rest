@@ -1,3 +1,5 @@
+PandawaJS Documentation
+  RAW Version: https://pastebin.com/raw/wy9fbTcq
 Creating Pandawa Package
 		Pandawa Package is a container for your script, its similar like plugin jar.
 		Pandawa Package can contains pandawa.yml to specify more information about the package.
