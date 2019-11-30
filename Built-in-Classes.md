@@ -1,0 +1,361 @@
+# Default Imported Class
+## GUI
+This class allows you to create GUI<br>
+### Initiate The Class
+#### Example Usage
+```javascript
+var gui = new GUI(title,size);
+var gui = new GUI(title,InventoryType);
+```
+See [org.bukkit.inventory.InventoryType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/InventoryType.html)
+### Put Items to GUI
+#### Example Usage
+```javascript
+var gui; // the gui
+gui[0] = Items.APPLE; // put an Apple to slot 0
+gui[1] = Items.GOLDEN_APPLE.executor(function(event) {
+	log('Golden Apple is clicked');
+}); // put a Golden Apple with executor in it to slot 1
+```
+### Open the Inventory to a Player
+#### Example Usage
+```javascript
+var gui; // the gui
+gui.open('Septogeddon');
+//or
+gui.open(Players.Septogeddon);
+gui.open(Players['Septogeddon']);
+```
+### Clearing the GUI
+#### Example Usage
+```javascript
+var gui; // the gui
+gui.clear();
+```
+### Close All GUI Viewer
+#### Example Usage
+```javascript
+var gui; // the gui
+gui.closeAll(); // all players that viewing the GUI, will be closed.
+```
+## Yaml
+This class allows you to load .yml files<br>
+### Initiate The Class
+#### Example Usage
+```javascript
+var yaml = new Yaml();
+var yaml = createConfig();
+var yaml = Files['config.yml'].loadConfig();
+var yaml = new Yaml(Files['config.yml']);
+```
+### Get Object from Config
+#### Example Usage
+```javascript
+var yaml; // the instance
+yaml.paths;
+yaml['paths']['anotherpath'];
+yaml.balance.Septogeddon;
+yaml.balance['Septogeddon'];
+```
+### Set Object to Config
+#### Example Usage
+```javascript
+var yaml; // the instance
+yaml.paths = 'nothing';
+```
+### Delete Object from Config
+#### Example Usage
+```javascript
+var yaml; // the instance
+delete yaml.paths;
+//or
+yaml.paths = null;
+```
+### Saving the Config
+#### Example Usage
+```javascript
+var yaml; // the instance
+Files['config.yml'].write(yaml);
+```
+## Hooks
+This class allows you to listen to plugin events<br>
+### Listen on Pandawa Plugin Disable
+#### Example Usage
+```javascript
+Hooks.onDisable(function() {
+	// codes run when PandawaJS is disabling
+});
+```
+## NMS
+This class allows you to get net.minecraft.server.$version classes<br>
+### Getting NMS Classes
+#### Example Usage
+```javascript
+NMS.PacketPlayOutChat;
+NMS['EntityPlayer'];
+```
+## CraftBukkit
+This class allows you to get org.bukkit.craftbukkit.$version classes<br>
+### Getting CraftBukkit Classes
+#### Example Usage
+```javascript
+CraftBukkit.CraftServer;
+CraftBukkit['CraftServer']
+```
+## Craft
+Similar to CraftBukkit<br>
+See [CraftBukkit](#craftbukkit)
+## InventoryType
+An enum to inventory types<br>
+See [org.bukkit.inventory.InventoryType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/InventoryType.html)
+## Command Builder
+This allows you to register a command<br>
+### Creating a Command Builder
+#### Example Usage
+```javascript
+var cmd = Commands['commandName']
+```
+### Adding Command Aliases
+#### Example Usage
+```javascript
+var cmd;
+cmd.also('aliasName');
+cmd.alias('aliasName'); // alias = also
+cmd.also('aliasName').also('aliasName2').alias('aliasName3');
+```
+### Setting Permission
+#### Example Usage
+```javascript
+var cmd;
+cmd.permission('permission.example');
+cmd.permissionMessage('You dont have permission fool!');
+```
+### Adding Executor
+#### Example Usage
+```javascript
+var cmd;
+cmd.executor(function(sender,args)) {
+	// sender is org.bukkit.command.CommandSender
+	// args is String array (String[])
+);
+```
+See [org.bukkit.command.CommandSender](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/command/CommandSender.html)
+### Adding Tab Completer
+Example;<br>
+```javascript
+var cmd;
+cmd.tabcompleter(function(sender,args)) {
+	// sender is org.bukkit.command.CommandSender
+	// args is String array (String[])
+	// must return a String array
+	return ['completer','here'];
+};
+```
+See [org.bukkit.command.CommandSender](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/command/CommandSender.html)
+### Registering the Command
+#### Example Usage
+```javascript
+var cmd;
+cmd.register();
+```
+### Unregistering the Command
+#### Example Usage
+```javascript
+var cmd;
+cmd.unregister();
+```
+## Listener Builder
+This allows you to listen Bukkit / Plugin events<br>
+### Creating the Listener
+#### Example Usage
+```javascript
+var listener = Events['event name']
+var listener = Events['com.example.plugin.events.ExamplePluginEvent']
+var listener = Events['player.PlayerJoinEvent']
+```
+### Listening the Event
+#### Example Usage
+```javascript
+var listener; // listener builder instance
+listener.listen(function(event)) {
+	//do something with the event
+});
+// #listen(PRIORITY, FUNCTION)
+listener.listen('LOWEST',function(event)) {
+	//do something with the event
+});
+```
+### Unlisten the Listener Builder
+#### Example Usage
+```javascript
+var listener; // listener builder instance
+listener.unregister();
+```
+## Entity Builder
+This allows you to spawn an Entity<br>
+### Creating the Builder
+#### Example Usage
+```javascript
+var entity = Entities.ENTITY_TYPE;
+var entity = Entities.ARMOR_STAND;
+var entity = Entities['ARMOR_STAND']
+```
+### Spawning the Entity
+#### Example Usage
+```javascript
+var entity;
+var playerExample;
+entity.spawn(LOCATION);
+entity.spawn(new Location(Worlds['world_nether'],10,10,10));
+entity.spawn(playerExample.getLocation());
+```
+See [org.bukkit.Location](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Location.html)
+See [org.bukkit.entity.Player](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Player.html)
+## Item Builder
+This allows you to create an Item<br>
+### Creating an Item
+#### Example Usage
+```javascript
+Items.APPLE;
+Items['APPLE'];
+```
+Available Functions<br>
+`ItemBuilder#executor(function(clickEvent));` Set the executor for GUI Click<br>
+`ItemBuilder#name(String)` set the display name<br>
+`ItemBuilder#lore(String...)` set the lore<br>
+##### Example Usage
+```javascript
+var item;
+item.lore('this','is','multiple','line','lore');
+```
+`ItemBuilder#meta(function(meta));` consume the ItemMeta<br>
+See [org.bukkit.inventory.meta.ItemMeta](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/meta/ItemMeta.html)
+`ItemBuilder#flag(String...)` set the flags<br>
+See [org.bukkit.inventory.ItemFlag](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html)
+##### Example Usage
+```javascript
+var item;
+item.flag('HIDE_ENCHANTS');
+item.flag(); // will use all flags
+item.flag('HIDE_ENCHANTS', 'HIDE_UNBREAKABLE');
+```
+`ItemBuilder#unbreakable(boolean)` set unbreakable<br>
+`ItemBuilder#type(String)` set the type<br>
+`ItemBuilder#amount(number)` set the amount<br>
+`ItemBuilder#enchant(String,level)` add the enchantment<br>
+See [org.bukkit.enchantments.Enchantment](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html)
+`ItemBuilder#unenchant(String)` remove the enchantment<br>
+and more frmo [org.bukkit.inventory.ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html)
+## File Streamer
+This allows you to control file from your script package configuration folder ("./plugins/PandawaJS/configurations/<packageName>/")<br>
+### Creating the Streamer
+#### Example Usage
+```javascript
+Files['config.yml']
+```
+### Available Functions
+`FileStreamer#input()` return InputStream<br>
+`FileStreamer#output()` return OutputStream<br>
+`FileStreamer#reader()` return Reader<br>
+`FileStreamer#writer()` return Writer<br>
+`FileStreamer#write(Object)` write Stringified Object<br>
+`FileStreamer#readAll()` read file and return String<br>
+`FileStreamer#loadConfig()` read file as Yaml config<br>
+`FileStreamer#copy(InputStream)` write from inputstream<br>
+and more frmo [java.io.File](https://docs.oracle.com/javase/7/docs/api/java/io/File.html)
+## Potion Builder
+This allows you to create PotionEffect object to apply on a LivingEntity (player, animals, monsters, creature)<br>
+### Creating the Builder
+#### Example Usage
+```javascript
+Potions['SPEED'];
+Potions.JUMP;
+```
+See [org.bukkit.potion.PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)
+### Available Functions
+`PotionBuilder#apply(LivingEntity)` could be applied to Player, ArmorStand, Wolf, Zombies, etc<br>
+See [org.bukkit.entity.LivingEntity](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/LivingEntity.html)
+`PotionBuilder#type(String)` set the Potion effect type<br>
+`PotionBuilder#ambient()` return boolean ambient state<br>
+`PotionBuilder#ambient(boolean)` set ambient state<br>
+`PotionBuilder#particles()` return boolean particles state<br>
+`PotionBuilder#duration()` return duration in tick (integer/number)<br>
+`PotionBuilder#duration(number)` set the duration (in ticks)<br>
+`PotionBuilder#amplifier()` return the amplifier level<br>
+`PotionBuilder#amplifier(number)` set the amplifier level<br>
+## Pandawa Package
+This class controls aspect of your script<br>
+Default package name is 'default' can be get by Packages.default or Packages['default']<br>
+### Available Functions
+`Package#getName()` return the package name<br>
+`Package#getAuthor()` return the author<br>
+`Package#getVersion()` return the package version<br>
+`Package#getDependencies()` return the dependencies list<br>
+`Package#getMainScript()` return main script name<br>
+`Package#getScript()` return a script<br>
+See [Pandawa Script](#pandawa-script)
+`Package#getAPI()` return PandawaJS API<br>
+See [PandawaAPI](#pandawaapi)
+`Package#getPandawa()` get the core, See Pandawa<br>
+## Pandawa Script
+This class is basically class to hold your script.<br>
+All functions and variables are shareable.<br>
+### Example Usage
+```javascript
+var script1 = Scripts['ScriptExample'];
+script1.doTheThing(); // this will call function 'doTheThing' from script1 (ScriptExample)
+```
+## PandawaAPI
+### Functions
+`PandawaAPI#registerImp(String,PandawaImpPackage)`<br>
+`PandawaAPI#unregisterImp(String)`<br>
+`PandawaAPI#getDefaultPackage()`<br>
+`PandawaAPI#getPackage(String)`<br>
+`PandawaAPI#getLoadedPackages()`<br>
+`PandawaAPI#readPandawa(File)`<br>
+`PandawaAPI#registerImplementation(Object)`<br>
+## Pandawa
+`Pandawa#getPackage()` get the package<br>
+`Pandawa#queueLoad()` avoid using this<br>
+`Pandawa#getResource()` get the resource file inside pandawa (from .zip or directory) See PandawaResource<br>
+See [Pandawa Resource](#pandawa-resource)
+## Pandawa Resource
+`PandawaResource#getName()` get the resource/file name<br>
+`PandawaResource#openStream()` create new InputStream for this resource<br>
+`PandawaResource#getPackage()` get package owner<br>
+`PandawaResource#saveResource()` save the resource<br>
+## Request Builder
+This allows you to request event from Player<br>
+### Creating the Builder
+#### Example Usage
+```javascript
+Requests.CHAT;
+Requests.CLICK;
+Requests['CHAT'];
+Requests['CLICK'];
+```
+### Requesting a Chat
+#### Example Usage
+```javascript
+var req = Requests.CHAT;
+req.request(Players.Septogeddon, function(event) {
+	Players.Septogeddon.sendMessage('You just chat: '+event.getMessage());
+});
+```
+See [org.bukkit.event.player.AsyncPlayerChatEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/player/AsyncPlayerChatEvent.html)
+### Requesting a Click
+#### Example Usage
+```javascript
+var req = Requests.CLICK;
+req.request(Players.Septogeddon, function(event) {
+	Players.Septogeddon.sendMessage('You just chat: '+event.getClickedBlock());
+});
+```
+See [org.bukkit.event.player.PlayerInteractEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/player/PlayerInteractEvent.html)
+### Cancelling Request
+#### Example Usage
+```javascript
+var req; // request builder instance
+req.cancel('PlayerName');
+req.cancel(Players.Septogeddon);
+```
