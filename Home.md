@@ -6,12 +6,12 @@ To create a pandawa package, all you need is to zip the entire script, and also 
 (optional). The zip can contains any files or any scripts.<br>
 Pandawa Package can be also a Directory/Folder that contains collections of script, pandawa.yml, and<br>
 resource files.<br>
-## Installation
+## Package Installation
 - get the pandawa package file (.zip or zipped folder)<br>
-- put it in "./plugins/PandawaJS/scripts"<br>
-- restart the server or do "/pdw reload"<br>
+- put it in `./plugins/PandawaJS/scripts/`<br>
+- restart the server or do `/pdw reload`<br>
 # Pandawa Package Properties (pandawa.yml)
-```yml
+```yaml
 name: PandawaJS // the package name, avoid using name "default" as it will interrupt other packages
 author: Septogeddon // the author
 main: Main // the main script, in this example case "Main.js" (optional). If defined it will only run Main script, the other script can be called from Main Script
@@ -22,15 +22,27 @@ Put that file inside of your package zip or folder.<br>
 example file: https://pastebin.com/wM7QHMWR<br>
 # Managing Java Objects
 ## Using Java Object
+All Common Java Objects mostly imported by default. Otherwise you have to import it.<br>
+Default classes list: https://pastebin.com/raw/phZrZBcH<br>
 ### Example Usage
 ```javascript
-Packages.java.io.File;
+Packages.java.io.File; // this is basically import the class
 Packages.java.io.FileInputStream;
 var fis = new FileInputStream(new File("C:/hello.txt"));
 ```
 ## Reflections
 All java objects imported to this plugin will actually imported as reflection<br>
 so, you can get any private fields or call any private methods without using Java Reflection.<br>
+## Java Libraries
+Java libraries allows you to do complex things using simple function.<br>
+This can be found in `./plugins/PandawaJS/libraries/`.<br>
+### By default, PandawaJS included these libraries
+- Apache Commons IO 2.5<br>
+- Apache Commons Lang3 3.0<br>
+- Gson 2.8.2<br>
+- Jsoup 1.11.3<br>
+You can add more libraries by placing the jar inside libraries folder.<br>
+Bonus: You can add JavaCord to work with Discord bot management!<br>
 # Default Implemented Functions
 ### log(Object)
 print something to console<br>
@@ -135,6 +147,12 @@ gui.clear();
 var gui; // the gui
 gui.closeAll(); // all players that viewing the GUI, will be closed.
 ```
+### Functions
+`GUIBuilder#open(Object)` open the gui to a player<br>
+`GUIBuilder#fillEmpty(Item)` fill empty the gui<br>
+`GUIBuilder#fill(Item)` fill the gui<br>
+`GUIBuilder#clear()` clear the gui<br>
+`GUIBuilder#closeAll()` close all viewers<br>
 ## Yaml
 This class allows you to load .yml files<br>
 ### Initiate The Class
@@ -342,7 +360,7 @@ item.flag('HIDE_ENCHANTS', 'HIDE_UNBREAKABLE');
 `ItemBuilder#enchant(String,level)` add the enchantment<br>
 See [org.bukkit.enchantments.Enchantment](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html)
 `ItemBuilder#unenchant(String)` remove the enchantment<br>
-and more frmo [org.bukkit.inventory.ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html)
+and more from [org.bukkit.inventory.ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html)
 ## File Streamer
 This allows you to control file from your script package configuration folder ("./plugins/PandawaJS/configurations/<packageName>/")<br>
 ### Creating the Streamer
@@ -359,7 +377,7 @@ Files['config.yml']
 `FileStreamer#readAll()` read file and return String<br>
 `FileStreamer#loadConfig()` read file as Yaml config<br>
 `FileStreamer#copy(InputStream)` write from inputstream<br>
-and more frmo [java.io.File](https://docs.oracle.com/javase/7/docs/api/java/io/File.html)
+and more from [java.io.File](https://docs.oracle.com/javase/7/docs/api/java/io/File.html)
 ## Potion Builder
 This allows you to create PotionEffect object to apply on a LivingEntity (player, animals, monsters, creature)<br>
 ### Creating the Builder
@@ -487,6 +505,7 @@ See [org.bukkit.entity.Worlds](https://hub.spigotmc.org/javadocs/spigot/org/bukk
 returns a Listener builder<br>
 ### Example Usage
 ```javascript
+Events[PlayerJoinEvent] // since 1.0.28
 Events['player.PlayerJoinEvent']
 Events['org.bukkit.event.player.PlayerJoinEvent']
 ```
