@@ -10,16 +10,29 @@ resource files.<br>
 - get the pandawa package file (.zip or zipped folder)<br>
 - put it in `./plugins/PandawaJS/scripts/`<br>
 - restart the server or do `/pdw reload`<br>
-# Pandawa Package Properties (pandawa.yml)
+# Pandawa Package Properties
+Pandawa Package Properties contains useful data for PandawaJS and for your scripts,<br>
+PandawaJS will read `pandawa.yml` as your package properties and will use it<br>
+to load your script. This is optional, if you didn't include this file on your package,<br>
+PandawaJS will ignore it and will load all script at the same time, this is also happened<br>
+if you don't specify `main` field on `pandawa.yml`.<br>
 ```yaml
 name: PandawaJS # the package name, avoid using name "default" as it will interrupt other packages
 author: Septogeddon # the author
 main: Main # the main script, in this example case "Main.js" (optional). If defined it will only run Main script, the other script can be called from Main Script
 version: # the version string
 dependencies: [] # list of dependencies (PandawaPackage dependencies, not Plugin dependencies)
+libraries:
+- exampleLib # assuming that you have 'exampleLib.jar' on your package
 ```
 Put that file inside of your package zip or folder.<br>
 example file: https://pastebin.com/wM7QHMWR<br>
+## Including Libraries On Your Package
+To do this, you can put the jar on the package folder/zip.<br>
+And then put the file name of the library (without.jar, example Shop.jar -> Shop),<br>
+on pandawa.yml (if you don't have it then create one.)<br>
+See [Pandawa Package Properties](#pandawa-package-properties)<br>
+See [Java Libraries](#java-libraries)<br>
 # Managing Java Objects
 ## Using Java Object
 All Common Java Objects mostly imported by default. Otherwise you have to import it.<br>
@@ -586,3 +599,11 @@ returns PandawaResource<br>
 Resources['pandawa.yml'];
 ```
 See [Pandawa Resource](#pandawa-resource)<br>
+## JavaPackages
+returns Java Package<br>
+### Example Usage
+```javascript
+JavaPackages['org.jsoup.Jsoup'];
+JavaPackages.org.jsoup.Jsoup;
+```
+See [Using Java Object](#using-java-object)<br>
